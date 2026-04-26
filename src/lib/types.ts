@@ -29,6 +29,7 @@ export interface NutritionModule {
   description: string;
   nutrition: ModuleNutrition;
   allergens: string[];
+  icon: string;
   image?: string;
 }
 

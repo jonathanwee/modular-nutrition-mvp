@@ -27,6 +27,9 @@ export default function SubscriptionDashboard({ onBack }: SubscriptionDashboardP
       modules: currentMeal,
       status: 'active',
     });
+    
+    // Redirect to LinkedIn after creating subscription
+    window.location.href = 'https://www.linkedin.com/in/jonwee/';
   };
 
   const handlePauseToggle = () => {

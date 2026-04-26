@@ -15,13 +15,13 @@ export default function BuilderPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  useEffect(() => {
+    if (mounted && !userState.profile) {
+      router.push('/');
+    }
+  }, [mounted, userState.profile, router]);
 
-  // Redirect to home if no profile (not onboarded)
-  if (!userState.profile) {
-    router.push('/');
-    return null;
-  }
+  if (!mounted || !userState.profile) return null;
 
   return <ModuleBuilder />;
 }

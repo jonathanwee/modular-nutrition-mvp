@@ -4,12 +4,14 @@
 import { useApp } from '@/lib/context';
 import { allModules, getModulesByCategory } from '@/lib/data';
 import { NutritionModule, ModuleCategory } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 interface ModuleBuilderProps {
   onComplete?: () => void;
 }
 
 export default function ModuleBuilder({ onComplete }: ModuleBuilderProps) {
+  const router = useRouter();
   const { userState, updateMealSelection, getCurrentMealMacros, resetMeal } = useApp();
   const { currentMeal, profile } = userState;
   const currentMacros = getCurrentMealMacros();
@@ -99,8 +101,13 @@ export default function ModuleBuilder({ onComplete }: ModuleBuilderProps) {
                           : 'border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600'
                       }`}
                     >
-                      <div className="font-medium text-zinc-900 dark:text-zinc-100">{module.name}</div>
-                      <div className="text-sm text-zinc-500 mt-1">{module.description}</div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl">{module.icon}</span>
+                        <div>
+                          <div className="font-medium text-zinc-900 dark:text-zinc-100">{module.name}</div>
+                          <div className="text-sm text-zinc-500 mt-1">{module.description}</div>
+                        </div>
+                      </div>
                       <div className="mt-2 flex gap-3 text-sm text-zinc-600 dark:text-zinc-400">
                         <span>{module.nutrition.calories} cal</span>
                         <span>P: {module.nutrition.protein}g</span>
@@ -130,6 +137,13 @@ export default function ModuleBuilder({ onComplete }: ModuleBuilderProps) {
                   Save Meal
                 </button>
               )}
+              <button
+                onClick={() => router.push('/subscription')}
+                disabled={!currentMeal.protein || !currentMeal.carb}
+                className="px-6 py-3 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-lg font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next →
+              </button>
             </div>
           </div>
 
@@ -147,7 +161,7 @@ export default function ModuleBuilder({ onComplete }: ModuleBuilderProps) {
                   return (
                     <div key={cat.key} className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800">
                       <div className="flex items-center gap-2">
-                        <span>{cat.icon}</span>
+                        <span className="text-lg">{selected?.icon || cat.icon}</span>
                         <span className="text-sm text-zinc-600 dark:text-zinc-400">{cat.label}</span>
                       </div>
                       <span className="font-medium text-zinc-900 dark:text-zinc-100">
